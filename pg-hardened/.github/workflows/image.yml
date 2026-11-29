@@ -1,0 +1,54 @@
+name: Build and inspect PostgreSQL
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "21 2 * * *"
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        service: [db, timeseries-lab]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and exercise the image
+        run: ./scripts/test.sh "${{ matrix.service }}"
+        env:
+          TEST_IMAGE_TAG: local/pg-hardened:ci
+      - name: Scan installed OS packages
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          image-ref: local/pg-hardened:ci
+          vuln-type: os
+          scanners: vuln
+          format: json
+          output: scan.json
+          ignore-unfixed: false
+      - name: Save full OS findings
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: os-scan-${{ matrix.os }}-${{ matrix.service }}
+          path: scan.json
+      - name: Check high and critical findings with a published fix
+        run: |
+          jq -e '[.Results[]? | .Vulnerabilities[]? |
+            select((.Severity == "HIGH" or .Severity == "CRITICAL")
+              and ((.FixedVersion // "") != ""))] | length == 0' scan.json
+      - name: Export tested image on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          docker tag local/pg-hardened:ci local/pg-hardened:${{ matrix.service }}
+          docker save local/pg-hardened:${{ matrix.service }} | gzip > pg-hardened.tar.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: pg-hardened-${{ matrix.os }}-${{ matrix.service }}
+          path: pg-hardened.tar.gz

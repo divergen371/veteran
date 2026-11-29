@@ -1,0 +1,32 @@
+# Local archive (untracked)
+Achieve/
+
+# Elixir / OTP
+/_build/
+/deps/
+/.elixir_ls/
+*.ez
+erl_crash.dump
+
+# OS / Editor / Tools
+.DS_Store
+.serena/cache/
+.serena/project.local.yml
+
+# pg-hardened secrets & build artifacts
+pg-hardened/.secrets/
+pg-hardened/*.tar
+pg-hardened/scan.json
+
+# Secrets, local env, and local databases
+.env
+.env.*
+*.pem
+*.key
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# TLA+ / TLC runtime state
+states/

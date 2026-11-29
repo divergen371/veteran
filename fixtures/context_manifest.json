@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.2",
+  "task_id": "TASK-DEMO-001",
+  "context_snapshot_id": "CTX-DEMO-001",
+  "budget_tokens": 6000,
+  "knowledge": [{
+    "revision_id": "REV-P14-003",
+    "applicability": "conditional",
+    "evidence_ids": ["EV-DEMO-001"],
+    "unknown_conditions": ["resource.isolation_supported"]
+  }],
+  "skills": [{"name": "parallel-resource-management", "version": "1.2.0", "load": "on_demand"}],
+  "decision_records": []
+}

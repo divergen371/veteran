@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.2",
+  "snapshot_id": "CTX-DEMO-001",
+  "project_id": "synthetic-project-alpha",
+  "task_id": "TASK-DEMO-001",
+  "captured_at": "2026-11-15T12:00:00+09:00",
+  "known_at": "2026-11-15T12:00:00+09:00",
+  "features": [
+    {"key": "concurrency.agent_count", "vocabulary_version": 1, "value": 2, "epistemic": "observed", "source": "synthetic_task_specification", "evidence_id": null},
+    {"key": "resource.shared_mutable_state", "vocabulary_version": 1, "value": true, "epistemic": "inferred", "source": "synthetic_repository_analysis", "evidence_id": "EV-DEMO-001"},
+    {"key": "resource.isolation_supported", "vocabulary_version": 1, "value": null, "epistemic": "unknown", "source": null, "evidence_id": null}
+  ]
+}

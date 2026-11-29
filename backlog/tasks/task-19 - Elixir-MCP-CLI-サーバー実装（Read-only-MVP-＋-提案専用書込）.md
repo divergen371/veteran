@@ -1,0 +1,38 @@
+---
+id: TASK-19
+title: Elixir MCP / CLI サーバー実装（Read-only MVP ＋ 提案専用書込）
+status: To Do
+assignee: []
+created_date: '2026-11-28T09:39:00Z'
+updated_date: '2026-11-29T05:10:00Z'
+labels:
+  - p4
+  - mcp
+  - elixir
+dependencies:
+  - TASK-12
+  - TASK-13
+documentation:
+  - docs/IMPLEMENTATION_BACKLOG.md
+  - docs/HARNESS_COMPATIBILITY.md
+priority: low
+ordinal: 19000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+作業エージェントが Veteran の知識台帳へ最小コンテキストで問い合わせ・提案できるようにするため、Elixir で MCP / CLI サーバーを提供する。
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Read-only MVP（recall_cases, evaluate_principle, resolve_skills, inspect_lineage）が OpenCode から接続検証されている
+- [ ] #2 提案専用書込（capture_case, propose_compaction, sync_distributions）が承認境界を守って動作する
+<!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+【実行方針】敵対的レビュー: 必要（Read-only/提案専用書込の権限境界・直接昇格禁止） / 形式検証: 推奨（既存2スキルの不変条件準拠確認） / poteto-mode: 推奨
+<!-- SECTION:NOTES:END -->

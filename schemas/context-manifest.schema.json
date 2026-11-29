@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/akw/context-manifest/v0.2",
+  "title": "Context Manifest v0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "context_snapshot_id", "budget_tokens", "knowledge", "skills", "decision_records"],
+  "properties": {
+    "schema_version": {"const": "0.2"},
+    "task_id": {"type": "string", "minLength": 1},
+    "context_snapshot_id": {"type": "string", "minLength": 1},
+    "budget_tokens": {"type": "integer", "minimum": 1},
+    "knowledge": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["revision_id", "applicability", "evidence_ids", "unknown_conditions"], "properties": {
+      "revision_id": {"type": "string"},
+      "applicability": {"enum": ["applicable", "not_applicable", "conditional", "conflicting_evidence"]},
+      "evidence_ids": {"type": "array", "items": {"type": "string"}},
+      "unknown_conditions": {"type": "array", "items": {"type": "string"}}
+    }}},
+    "skills": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "version", "load"], "properties": {
+      "name": {"type": "string", "minLength": 1},
+      "version": {"type": "string", "minLength": 1},
+      "load": {"enum": ["metadata_only", "on_demand", "active"]},
+      "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    }}},
+    "decision_records": {"type": "array", "items": {"type": "string"}}
+  }
+}

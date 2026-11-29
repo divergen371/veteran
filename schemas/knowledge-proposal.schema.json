@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/akw/knowledge-proposal/v0.2",
+  "title": "Knowledge Proposal v0.2 (cannot promote directly)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "proposal_id", "project_id", "kind", "statement", "scope", "supporting_cases", "counterexamples", "unknowns", "status"],
+  "properties": {
+    "schema_version": {"const": "0.2"},
+    "proposal_id": {"type": "string"},
+    "project_id": {"type": "string"},
+    "kind": {"enum": ["finding", "principle", "constraint", "verification"]},
+    "statement": {"type": "string", "minLength": 1},
+    "scope": {"type": "object", "required": ["applicable_when", "except_when"], "properties": {
+      "applicable_when": {"type": "array", "items": {"type": "string"}},
+      "except_when": {"type": "array", "items": {"type": "string"}}
+    }, "additionalProperties": false},
+    "supporting_cases": {"type": "array", "items": {"type": "string"}},
+    "counterexamples": {"type": "array", "items": {"type": "string"}},
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "status": {"const": "candidate"},
+    "requires_human_approval": {"const": true}
+  }
+}

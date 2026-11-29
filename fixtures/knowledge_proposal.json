@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.2",
+  "proposal_id": "PROP-DEMO-001",
+  "project_id": "synthetic-project-alpha",
+  "kind": "principle",
+  "statement": "複数の作業主体が共有可変資源を変更する場合、書き込み所有権を分離するか明示的な同期を設ける",
+  "scope": {"applicable_when": ["複数の主体が同一の可変資源へ書き込む"], "except_when": ["各主体が独立した状態のみ変更する"]},
+  "supporting_cases": ["CASE-DEMO-A", "CASE-DEMO-B"],
+  "counterexamples": [],
+  "unknowns": ["外部APIの非同期操作における補償要件"],
+  "status": "candidate",
+  "requires_human_approval": true
+}
