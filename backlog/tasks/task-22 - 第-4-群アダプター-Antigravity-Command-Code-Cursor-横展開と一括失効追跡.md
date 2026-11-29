@@ -1,10 +1,10 @@
 ---
 id: TASK-22
-title: '第 4 群アダプター: Antigravity / Command Code / Cursor 横展開と一括失効追跡'
+title: '第 4 群アダプター: Antigravity / OpenCode / Cursor 横展開と一括失効追跡'
 status: To Do
 assignee: []
 created_date: '2026-11-28T09:39:00Z'
-updated_date: '2026-11-29T05:10:00Z'
+updated_date: '2026-11-29T06:34:00Z'
 labels:
   - p4
   - ingestion

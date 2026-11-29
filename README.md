@@ -1,7 +1,7 @@
 # Veteran — Agent Knowledge Warehouse
 
 **Version:** 0.3 (Elixir/OTP + `pg-hardened` Local-First)  
-**Status:** P0〜P1（ハードニング PostgreSQL 18.7、`migrator`/`app` ロール分離、v0.3 Ecto スキーマ、Bitemporal + FORCE RLS 実 DB 検証、TLA+ 形式検証）および P2 の取込基盤（`Ingestion.Adapter` / `Runner` / OpenCode 読み取り専用アダプター・`NoiseFilter`）が実装・テスト済み。
+**Status:** P0〜P1（ハードニング PostgreSQL 18.7、`migrator`/`app` ロール分離、v0.3 Ecto スキーマ、Bitemporal + FORCE RLS 実 DB 検証、TLA+ 形式検証）および P2 の取込基盤（`Ingestion.Adapter` / `Runner` / Command Code JSONL 読み取り専用アダプター・`NoiseFilter`）が実装・テスト済み。
 
 AI エージェントの作業履歴を、**Case → Principle → Constraint / Verification / Skill** に昇華し、特定の状況に適用できるかを証拠・反例・時点（Bitemporal）・権限境界（FORCE RLS）付きで判断するためのローカルファースト知識基盤です。
 
@@ -9,7 +9,7 @@ AI エージェントの作業履歴を、**Case → Principle → Constraint / 
 
 | パス | 内容 |
 |---|---|
-| `lib/veteran/` | Elixir/OTP コア（`Repo`, `ContractValidator`, `Ingestion.Adapter`, `Runner`, `NoiseFilter`, `Adapters.OpenCode`） |
+| `lib/veteran/` | Elixir/OTP コア（`Repo`, `ContractValidator`, `Ingestion.Adapter`, `Runner`, `NoiseFilter`, `Adapters.CommandCode`） |
 | `priv/repo/migrations/` | v0.3 コアスキーマ（33 テーブル・GiST 排他制約・`vector(1024)`）および FORCE RLS マイグレーション |
 | `pg-hardened/` | PostgreSQL 18.7 + `pgvector` 0.8.7 + `btree_gist` + `pgcrypto`（`migrator`/`app` ロール分離、`postgres` TCP 拒否、リソース制限） |
 | `formal/tla/` | TLA+ / TLC 形式検証モデル（Bitemporal×配布失効、3 値論理ゲート×`REQ-08`、RLS プール分離、取込冪等性） |

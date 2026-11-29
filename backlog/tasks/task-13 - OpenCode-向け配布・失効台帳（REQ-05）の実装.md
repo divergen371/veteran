@@ -1,10 +1,10 @@
 ---
 id: TASK-13
-title: OpenCode 向け配布・失効台帳（REQ-05）の実装
+title: Command Code 向け配布・失効台帳（REQ-05）の実装
 status: To Do
 assignee: []
 created_date: '2026-11-28T09:38:00Z'
-updated_date: '2026-11-29T05:10:00Z'
+updated_date: '2026-11-29T06:34:00Z'
 labels:
   - p2
   - distribution
@@ -35,4 +35,6 @@ ordinal: 13000
 
 <!-- SECTION:NOTES:BEGIN -->
 【実行方針】敵対的レビュー: 必要（反証時のstale漏れ・ハッシュ改ざん検知） / 形式検証: 必要（verify-bitemporal-distribution スキルと同期検証） / poteto-mode: 推奨
+
+【方針更新】第1配布対象を OpenCode から Command Code（.agents/skills/ および .commandcode/skills/ 重複優先ルールのハッシュズレ検知）へ変更。
 <!-- SECTION:NOTES:END -->

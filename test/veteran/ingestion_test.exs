@@ -11,7 +11,7 @@ defmodule Veteran.IngestionTest do
     def connector_name, do: "fake_harness"
 
     @impl true
-    def source_system, do: "opencode_sqlite"
+    def source_system, do: "commandcode_jsonl"
 
     @impl true
     def fetch_since(cursor, opts) do
@@ -23,11 +23,11 @@ defmodule Veteran.IngestionTest do
                %NormalizedEvent{
                  source_event_id: "ev-1",
                  source_kind: "tool_output",
-                 source_system: "opencode_sqlite",
+                 source_system: "commandcode_jsonl",
                  source_scope: "proj-ing",
                  source_object_id: "prt_1",
                  source_version: "v1",
-                 artifact_uri: "opencode://ses_1/prt_1",
+                 artifact_uri: "commandcode://proj-ing/ses_1.jsonl#L1",
                  sha256: String.duplicate("1", 64)
                }
              ],
@@ -48,7 +48,7 @@ defmodule Veteran.IngestionTest do
 
   test "NormalizedEvent enforces required provenance fields and Adapter behaviour compiles" do
     assert FakeAdapter.connector_name() == "fake_harness"
-    assert FakeAdapter.source_system() == "opencode_sqlite"
+    assert FakeAdapter.source_system() == "commandcode_jsonl"
 
     {:ok, %{events: [ev], next_cursor: %{"last_id" => 1}}} =
       FakeAdapter.fetch_since(%{}, mode: :initial)

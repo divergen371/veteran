@@ -1,11 +1,11 @@
 ---
 id: TASK-9
-title: '第 1 アダプター: OpenCode（opencode.db）増分取込と偽エラーノイズ分離'
+title: '第 1 アダプター: Command Code（JSONL）増分取込と偽エラーノイズ分離'
 status: Done
 assignee:
   - '@antigravity'
 created_date: '2026-11-28T09:38:00Z'
-updated_date: '2026-11-29T05:49:00Z'
+updated_date: '2026-11-29T06:34:00Z'
 labels:
   - p2
   - ingestion
@@ -41,11 +41,11 @@ ordinal: 9000
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Veteran.Ingestion.NoiseFilter と Veteran.Ingestion.Adapters.OpenCode（sqlite3 -readonly -json -cmd ".timeout 5000" による読み取り専用増分取込、(last_time_updated, last_part_id) 複合カーソル、vanished 検知）を実装。独立敵対的レビューを実施し、WAL busy_timeout、Path.expand による CLI オプションインジェクション防止、複合カーソル、パイプ/チェイン/副作用コマンド・stderr 構文エラーの誤分類防止を修正。mix test で 10 passed (0.05s) を確認。
+第 1 基準器を OpenCode から Command Code へ変更。~/.commandcode/projects/<slug>/<session>.jsonl の実機キー構造を確認のうえ、純 Elixir 読み取り専用アダプター Veteran.Ingestion.Adapters.CommandCode（ファイル行オフセット増分カーソル、*.checkpoints.jsonl 除外、パストラバーサル拒否、vanished 検知、NoiseFilter 連携）を実装し旧 OpenCode アダプターを削除。
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-第 1 アダプターとして OpenCode (opencode.db) の読み取り専用増分取込と偽エラーノイズ分離を実装し、敵対的レビュー指摘を反映してテスト通過を確認した。
+第 1 アダプターを Command Code (JSONL) へ置換・実装し、NoiseFilter 連携と増分/消失テストを通過させた。
 <!-- SECTION:FINAL_SUMMARY:END -->

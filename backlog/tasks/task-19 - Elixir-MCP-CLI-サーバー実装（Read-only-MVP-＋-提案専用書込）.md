@@ -4,7 +4,7 @@ title: Elixir MCP / CLI サーバー実装（Read-only MVP ＋ 提案専用書�
 status: To Do
 assignee: []
 created_date: '2026-11-28T09:39:00Z'
-updated_date: '2026-11-29T05:10:00Z'
+updated_date: '2026-11-29T06:34:00Z'
 labels:
   - p4
   - mcp
@@ -35,4 +35,6 @@ ordinal: 19000
 
 <!-- SECTION:NOTES:BEGIN -->
 【実行方針】敵対的レビュー: 必要（Read-only/提案専用書込の権限境界・直接昇格禁止） / 形式検証: 推奨（既存2スキルの不変条件準拠確認） / poteto-mode: 推奨
+
+【方針更新】Read-only MVP の初回接続検証先を Command Code へ変更。
 <!-- SECTION:NOTES:END -->

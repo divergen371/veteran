@@ -6,15 +6,15 @@
 
 ## 1. 稼働 6 ハーネスの比較と段階導入順序（`REQ-01`, `REQ-05`）
 
-Elixir 側で共通 Behaviour（`Veteran.Ingestion.Adapter`）を定義し、6 ハーネスを **SQLite 系** と **JSONL 系** の 2 系統に分けて段階導入する。**第 1 実装は OpenCode** とし、取込〜適用判定〜配布・失効の垂直スライスを固めてから他ハーネスへ展開する（[ADR 0003](./adr/0003-elixir-otp-python-free-local-first.md)）。
+Elixir 側で共通 Behaviour（`Veteran.Ingestion.Adapter`）を定義し、6 ハーネスを **JSONL 系** と **SQLite 系** の 2 系統に分けて段階導入する。**第 1 実装は Command Code** とし、取込〜適用判定〜配布・失効の垂直スライスを固めてから他ハーネスへ展開する（[ADR 0003](./adr/0003-elixir-otp-python-free-local-first.md)）。
 
-| 導入順 | ハーネス | 保存系統・一次ソース（公開仕様ベース） | Skills / ルール配置 | 連携上の注意・確認事項 |
+| 導入順 | ハーネス | 保存系統・一次ソース（公開仕様・実機確認ベース） | Skills / ルール配置 | 連携上の注意・確認事項 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 1（第 1 基準器）** | **OpenCode** | **SQLite**（`~/.local/share/opencode/opencode.db`: `project`, `session`, `message`, `part`） | `.agents/skills/<name>/SKILL.md`（公式互換）、MCP、`opencode.json` | OSS でスキーマが透明。Elixir（`exqlite` または Port DuckDB）から読み取り専用で増分取込し、プロジェクト境界・正規化契約・配布閉ループの基準器とする。 |
-| **Phase 2（JSONL 基準器）** | **Codex** | **JSONL**（`~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`） | `.agents/skills/<name>/SKILL.md`、`AGENTS.md`、`hooks.json`、MCP | 追記型 JSONL と `hooks.json`（`Stop` / `SessionEnd` 等の `transcript_path`）でイベント駆動取込の基準器を作る。CLI 更新によるイベント形状変化に備え防御的パーサーとする。 |
-| **Phase 3（SQLite 展開）** | **Hermes Agent** | **SQLite WAL**（`~/.hermes/state.db` / プロファイル別 `state.db`、`parent_session_id` 系譜） | `.agents/skills/<name>/SKILL.md`（Git ルート依存）、MCP | SQLite 読取は OpenCode 基盤を流用しやすい。Gateway 排他書込への非干渉（read-only 接続）、プロファイル分離、初回 `hermes skills trust`、および Python 非依存の連携経路を確認する。 |
+| **Phase 1（第 1 基準器）** | **Command Code** | **JSONL**（`~/.commandcode/projects/<slug>/<session>.jsonl`、`*.checkpoints.jsonl` は除外） | `.agents/skills/<name>/SKILL.md`（重複名時は `.commandcode/skills` が優先）、Hooks、MCP | 純 Elixir でファイル行オフセット増分取込・偽エラーノイズ分離・配布閉ループの基準器とする。重複名優先ルールによる版ズレを `artifact_distributions` の `artifact_sha256` で検知する。 |
+| **Phase 2（JSONL 展開）** | **Codex** | **JSONL**（`~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`） | `.agents/skills/<name>/SKILL.md`、`AGENTS.md`、`hooks.json`、MCP | Command Code の JSONL 基盤を流用し、`hooks.json`（`Stop` / `SessionEnd` 等の `transcript_path`）でイベント駆動取込へ拡張する。 |
+| **Phase 3（SQLite 展開）** | **Hermes Agent** | **SQLite WAL**（`~/.hermes/state.db` / プロファイル別 `state.db`、`parent_session_id` 系譜） | `.agents/skills/<name>/SKILL.md`（Git ルート依存）、MCP | Gateway 排他書込への非干渉（read-only 接続）、プロファイル分離、初回 `hermes skills trust`、および Python 非依存の連携経路を確認する。 |
 | **Phase 4a（JSONL 展開）** | **Antigravity** | **JSONL**（`<appDataDir>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl` / `transcript_full.jsonl`） | MCP、Skills、Hooks | compact / full の 2 層 JSONL 構造に対応。`PreInvocation` が毎ステップ発火するなどフック固有挙動に注意し、セッション／ターン境界で選択取込する。 |
-| **Phase 4b（JSONL 展開）** | **Command Code** | **JSONL**（`~/.commandcode/projects/`・`sessions/`・`history.jsonl`） | `.agents/skills/<name>/SKILL.md`（ただし `.commandcode/skills` が重複名時に優先）、Hooks、MCP | 重複名優先ルールによる版ズレを `artifact_distributions` の `artifact_sha256` 検査で検知する。 |
+| **Phase 4b（SQLite 展開）** | **OpenCode** | **SQLite**（`~/.local/share/opencode/opencode.db`: `project`, `session`, `message`, `part`） | `.agents/skills/<name>/SKILL.md`（公式互換）、MCP、`opencode.json` | 必要時に read-only SQLite アダプターとして横展開する。 |
 | **Phase 4c（JSONL/DB 展開）** | **Cursor** | **JSONL**（`~/.cursor/projects/<encoded>/agent-transcripts/`）＋ **SQLite**（`store.db` / `state.vscdb`） | `hooks.json`（`CURSOR_TRANSCRIPT_PATH`）、MCP、Rules/Skills | クローズド仕様でバージョン更新時の形式変更・時刻推定や再構成が発生しやすい。正規化契約と偽エラーノイズ除去が安定してから接続する。 |
 
 ---
