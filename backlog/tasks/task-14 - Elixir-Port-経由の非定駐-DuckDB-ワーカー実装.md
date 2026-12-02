@@ -4,11 +4,13 @@ title: Elixir Port 経由の非定駐 DuckDB ワーカー実装
 status: To Do
 assignee: []
 created_date: '2026-11-28T09:38:00Z'
-updated_date: '2026-11-29T05:10:00Z'
+updated_date: '2026-12-02T15:28:00Z'
 labels:
   - p3
   - analytics
   - elixir
+  - pstack:poteto-mode
+  - pstack:tdd
 dependencies:
   - TASK-7
 documentation:
@@ -36,4 +38,11 @@ ordinal: 14000
 
 <!-- SECTION:NOTES:BEGIN -->
 【実行方針】敵対的レビュー: 推奨（非定駐プロセス終了・メモリ解放・スナップショット一貫性） / 形式検証: 不要 / poteto-mode: 推奨
+
+【pStackスキル選択】
+- ワークフロー（着手時に選択）:
+  - [ ] 推奨: `poteto-mode` + `interrogate`（Playbook: `feature.md`）
+  - [ ] 代替: `tdd`
+- 適用 Principles / 補助スキル:
+  - `principle-boundary-discipline`, `principle-prove-it-works`, `principle-make-operations-idempotent`
 <!-- SECTION:NOTES:END -->

@@ -4,11 +4,13 @@ title: 選択的意味判定ゲート（第 2 判定段）と縮退運転（REQ-
 status: To Do
 assignee: []
 created_date: '2026-11-28T09:38:00Z'
-updated_date: '2026-11-29T05:10:00Z'
+updated_date: '2026-12-02T15:28:00Z'
 labels:
   - p2
   - decision
   - elixir
+  - pstack:poteto-mode
+  - pstack:interrogate
 dependencies:
   - TASK-10
   - TASK-11
@@ -36,4 +38,11 @@ ordinal: 12000
 
 <!-- SECTION:NOTES:BEGIN -->
 【実行方針】敵対的レビュー: 必要（縮退時の誤適用・モデル出力による自動昇格防止） / 形式検証: 必要（verify-decision-gate スキルと同期検証） / poteto-mode: 推奨
+
+【pStackスキル選択】
+- ワークフロー（着手時に選択）:
+  - [ ] 推奨: `poteto-mode` + `interrogate`（Playbook: `feature.md`）
+  - [ ] 代替: `statechart` → `tdd`
+- 適用 Principles / 補助スキル:
+  - `statechart`, `principle-boundary-discipline`, `maintain-formal-verification-skill`
 <!-- SECTION:NOTES:END -->

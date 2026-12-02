@@ -4,11 +4,13 @@ title: '第 4 群アダプター: Antigravity / OpenCode / Cursor 横展開と�
 status: To Do
 assignee: []
 created_date: '2026-11-28T09:39:00Z'
-updated_date: '2026-11-29T06:34:00Z'
+updated_date: '2026-12-02T15:28:00Z'
 labels:
   - p4
   - ingestion
   - distribution
+  - pstack:poteto-mode
+  - pstack:swarm
 dependencies:
   - TASK-20
   - TASK-13
@@ -35,4 +37,11 @@ ordinal: 22000
 
 <!-- SECTION:NOTES:BEGIN -->
 【実行方針】敵対的レビュー: 推奨（全6ハーネス横断での配布失効漏れ確認） / 形式検証: 推奨（verify-bitemporal-distribution の多ハーネス適用確認） / poteto-mode: 推奨
+
+【pStackスキル選択】
+- ワークフロー（着手時に選択）:
+  - [ ] 推奨: `poteto-mode` + `interrogate`（Playbook: `multi-phase-plan.md`）
+  - [ ] 代替: `swarm`
+- 適用 Principles / 補助スキル:
+  - `blast-radius`, `principle-make-operations-idempotent`, `maintain-formal-verification-skill`
 <!-- SECTION:NOTES:END -->

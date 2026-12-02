@@ -4,11 +4,12 @@ title: '第 2 アダプター: Codex（JSONL＋Hook 基準器）取込実装'
 status: To Do
 assignee: []
 created_date: '2026-11-28T09:39:00Z'
-updated_date: '2026-11-29T05:10:00Z'
+updated_date: '2026-12-02T15:28:00Z'
 labels:
   - p4
   - ingestion
   - codex
+  - pstack:tdd
 dependencies:
   - TASK-8
 documentation:
@@ -34,4 +35,11 @@ SQLite 以外の JSONL 系ハーネスへ展開するため、Codex の rollout-
 
 <!-- SECTION:NOTES:BEGIN -->
 【実行方針】敵対的レビュー: 不要（TASK-8契約＋統合テストで十分） / 形式検証: 不要 / poteto-mode: 不要
+
+【pStackスキル選択】
+- ワークフロー（着手時に選択）:
+  - [ ] 推奨: `tdd`（Playbook: `feature.md`）
+  - [ ] 代替: `poteto-mode`
+- 適用 Principles / 補助スキル:
+  - `principle-make-operations-idempotent`, `principle-boundary-discipline`, `principle-test-behavior-not-implementation`
 <!-- SECTION:NOTES:END -->
