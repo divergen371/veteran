@@ -5,7 +5,7 @@
 
 ## 背景
 
-てんてんの静的調査の基点は Veteran main `98f5d2f5374959bc9cd52873073cc5151a268b79`。コンパニオンは qverify ADR-0008。共有可能な契約名は「観測相関語彙 v0.1」。ADR-0001 の PostgreSQL（pg-hardened）正本、0002 の不変の証拠と訂正可能な解釈、0003 の Elixir/OTP・Python 非依存・Local-first を引き継ぐ。0003 と `docs/IMPLEMENTATION_BACKLOG.md` には OpenCode 先行の記述が残る。現行の選択は Command Code で、`docs/HARNESS_COMPATIBILITY.md` と実装が対応する。
+てんてんの静的調査の基点は Veteran main `98f5d2f5374959bc9cd52873073cc5151a268b79`。コンパニオンは qverify ADR-0009。共有可能な契約名は「観測相関語彙 v0.1」。ADR-0001 の PostgreSQL（pg-hardened）正本、0002 の不変の証拠と訂正可能な解釈、0003 の Elixir/OTP・Python 非依存・Local-first を引き継ぐ。0003 と `docs/IMPLEMENTATION_BACKLOG.md` には OpenCode 先行の記述が残る。現行の選択は Command Code で、`docs/HARNESS_COMPATIBILITY.md` と実装が対応する。
 
 `mix.exs` は Elixir ~> 1.20 と Ecto SQL、Postgrex、Pgvector、Jason、JSV を使う。`priv/repo/migrations/20261129000001_create_v03_core_schema.exs` は Evidence、Observation、Case、KnowledgeRevision、Decision、Verification、Skill、配布、課題機会の保存構造を定める。`priv/repo/migrations/20261129000002_enable_rls_project_boundaries.exs` は RLS 境界を実装する。DDL の存在だけでは利用機能の完成を示さない。多段ゲート、検索、DuckDB 実験、MCP、複数ハーネス配布は設計・Backlog にある。
 
@@ -75,4 +75,4 @@ PoC 前に、対象とするデバッグ上の問い、許容遅延と flush 上
 
 ## 参考資料
 
-既存判断は ADR-0001 から ADR-0003、評価の母集団は `docs/EVALUATION_PLAN.md`、運用境界は `docs/SECURITY_AND_GOVERNANCE.md` を参照。対応する提案は qverify ADR-0008。外部仕様は各論点に併記した。
+既存判断は ADR-0001 から ADR-0003、評価の母集団は `docs/EVALUATION_PLAN.md`、運用境界は `docs/SECURITY_AND_GOVERNANCE.md` を参照。対応する提案は qverify ADR-0009。外部仕様は各論点に併記した。
