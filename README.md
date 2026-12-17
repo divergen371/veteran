@@ -15,7 +15,7 @@ AI エージェントの作業履歴を、**Case → Principle → Constraint / 
 | `formal/tla/` | TLA+ / TLC 形式検証モデル（Bitemporal×配布失効、3 値論理ゲート×`REQ-08`、RLS プール分離、取込冪等性） |
 | `.agents/skills/` | 管理専用 Skills および形式検証スキル（`verify-bitemporal-distribution`, `verify-decision-gate`） |
 | `schemas/` / `fixtures/` | Draft 2020-12 JSON Schema 3 種および評価フィクスチャ（`E01`〜`E12`、すべて架空データ） |
-| `docs/` | 要件定義（`REQUIREMENTS.md`）、理論・数式、データモデル、判定プロトコル、評価計画、ADR 0001〜0003 |
+| `docs/` | 要件定義（`REQUIREMENTS.md`）、理論・数式、データモデル、判定プロトコル、評価計画、ADR 0001〜0003（既存判断）、ADR 0004〜0008（Proposed、採否・PoC未承認） |
 | `backlog/` | `backlog` CLI 管理タスク（`TASK-1`〜`TASK-22`） |
 
 ## 検証コマンド
