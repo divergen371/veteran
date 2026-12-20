@@ -18,6 +18,10 @@ AI エージェントの作業履歴を、**Case → Principle → Constraint / 
 | `docs/` | 要件定義（`REQUIREMENTS.md`）、理論・数式、データモデル、判定プロトコル、評価計画、ADR 0001〜0003（既存判断）、ADR 0004〜0008（Proposed、採否・PoC未承認） |
 | `backlog/` | `backlog` CLI 管理タスク（`TASK-1`〜`TASK-22`） |
 
+## 設計を再検討する事例
+
+[過去の経験で問いが変わったとき、何を引き継ぐか](docs/adp/cases/2026-12-20-dialogue.md)（ADP Case・open）。日誌と Wiki だけで足りる条件を、[判断の経緯を復元する比較試験](docs/EVALUATION_PLAN.md#8-dialogue-replay)で検討する。
+
 ## 検証コマンド
 
 ```bash
